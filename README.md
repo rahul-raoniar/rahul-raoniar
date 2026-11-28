@@ -13,7 +13,7 @@
 
 <p align="center">
 I study the moments before a crash and turn that evidence into <b>safer streets for people who walk and cycle</b>.<br/>
-Project Research Scientist at <a href="https://www.iitb.ac.in"><b>IIT Bombay</b></a> · Ph.D. IIT Guwahati · building iOS apps on the side.
+<b>Researcher</b> · Ph.D. IIT Guwahati · building iOS apps on the side.
 </p>
 
 <a href="https://scholar.google.co.in/citations?user=N-6tkKMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/impact.svg"><img src="assets/light/impact.svg" alt="Research impact: 531 citations, h-index 8, 12 journal articles, 20 conference papers and talks, peer reviewer for 15 journals" width="100%"/></picture></a>
