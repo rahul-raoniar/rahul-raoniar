@@ -310,6 +310,7 @@ def main():
         for i, item in enumerate(FEATURED):
             write(f"assets/{theme}/featured/{item[0]}.svg", card(i, item, by_name.get(item[2]), card_css))
     update_readme(posts())
+    common.stamp_readme()
     print(f'public={data["public"]} stars={sum(r["stargazerCount"] for r in data["repos"])} '
           f'longest/current={streaks(data["days"])}')
 

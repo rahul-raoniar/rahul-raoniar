@@ -323,6 +323,7 @@ def main():
             write(f"{d}/headers/{key}.svg", header(title, head_css))
         for i, (fname, label, slug, colour) in enumerate(SOCIAL):
             write(f"{d}/social/{fname}.svg", social(i, label, slug, colour, ""))
+    common.stamp_readme()
     print("static assets written")
 
 

@@ -69,6 +69,7 @@ def serif(w=600):
 
 
 def _bytes(f):
+    f.recalcTimestamp = False  # keep output byte-identical between builds
     b = io.BytesIO()
     f.save(b)
     return b.getvalue()
@@ -76,7 +77,7 @@ def _bytes(f):
 
 def face(family, weight, f, text):
     """@font-face rule for f, subset to the characters in text."""
-    f = TTFont(io.BytesIO(_bytes(f)))
+    f = TTFont(io.BytesIO(_bytes(f)), recalcTimestamp=False)
     opts = Options()
     opts.flavor = "woff2"
     opts.layout_features = ["kern", "liga", "tnum"]
@@ -239,3 +240,21 @@ def write(path, content):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
         f.write(content)
+
+
+def stamp_readme(path="README.md"):
+    """Append ?v=<content hash> to every local asset link so browsers fetch an image again whenever it changes."""
+    import hashlib
+
+    def ver(m):
+        f = m.group(1)
+        if not os.path.exists(f):
+            return m.group(0)
+        h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+        return f"{f}?v={h}"
+
+    s = open(path).read()
+    s2 = re.sub(r'(assets/[\w./-]+\.svg)(\?v=\w+)?', ver, s)
+    if s2 != s:
+        with open(path, "w") as fh:
+            fh.write(s2)
