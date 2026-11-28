@@ -1,14 +1,14 @@
-<a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.svg?v=b3ceff6d"><img src="assets/light/banner.svg?v=2330b568" alt="Rahul Raoniar: Road Safety and Active Mobility Researcher, iOS Developer and Data Science Blogger, Mumbai, India" width="100%"/></picture></a>
+<a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.b3ceff6d.svg"><img src="assets/light/banner.2330b568.svg" alt="Rahul Raoniar: Road Safety and Active Mobility Researcher, iOS Developer and Data Science Blogger, Mumbai, India" width="100%"/></picture></a>
 
 <p align="center">
-  <a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/website.svg?v=7948aafe"><img src="assets/light/social/website.svg?v=84a96f19" alt="Website" height="52"/></picture></a>
-  <a href="https://scholar.google.co.in/citations?user=N-6tkKMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/googlescholar.svg?v=093f0702"><img src="assets/light/social/googlescholar.svg?v=a7d6e780" alt="Google Scholar" height="52"/></picture></a>
-  <a href="https://www.researchgate.net/profile/Rahul-Raoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/researchgate.svg?v=fe88ab23"><img src="assets/light/social/researchgate.svg?v=0cabe035" alt="ResearchGate" height="52"/></picture></a>
-  <a href="https://orcid.org/0000-0003-0315-9490"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/orcid.svg?v=2f6fa591"><img src="assets/light/social/orcid.svg?v=8bf89c80" alt="ORCID" height="52"/></picture></a>
-  <a href="https://www.linkedin.com/in/rahul-raoniar/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/linkedin.svg?v=c1fca3ba"><img src="assets/light/social/linkedin.svg?v=702dac17" alt="LinkedIn" height="52"/></picture></a>
-  <a href="https://rahulraoniar.medium.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/medium.svg?v=9311d522"><img src="assets/light/social/medium.svg?v=f20fa271" alt="Medium" height="52"/></picture></a>
-  <a href="https://www.youtube.com/c/TheResearchersGuide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/youtube.svg?v=b3fa8176"><img src="assets/light/social/youtube.svg?v=49cf2851" alt="YouTube" height="52"/></picture></a>
-  <a href="https://twitter.com/RRaoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/x.svg?v=7d259374"><img src="assets/light/social/x.svg?v=8f05d570" alt="X" height="52"/></picture></a>
+  <a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/website.7948aafe.svg"><img src="assets/light/social/website.84a96f19.svg" alt="Website" height="52"/></picture></a>
+  <a href="https://scholar.google.co.in/citations?user=N-6tkKMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/googlescholar.093f0702.svg"><img src="assets/light/social/googlescholar.a7d6e780.svg" alt="Google Scholar" height="52"/></picture></a>
+  <a href="https://www.researchgate.net/profile/Rahul-Raoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/researchgate.fe88ab23.svg"><img src="assets/light/social/researchgate.0cabe035.svg" alt="ResearchGate" height="52"/></picture></a>
+  <a href="https://orcid.org/0000-0003-0315-9490"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/orcid.2f6fa591.svg"><img src="assets/light/social/orcid.8bf89c80.svg" alt="ORCID" height="52"/></picture></a>
+  <a href="https://www.linkedin.com/in/rahul-raoniar/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/linkedin.c1fca3ba.svg"><img src="assets/light/social/linkedin.702dac17.svg" alt="LinkedIn" height="52"/></picture></a>
+  <a href="https://rahulraoniar.medium.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/medium.9311d522.svg"><img src="assets/light/social/medium.f20fa271.svg" alt="Medium" height="52"/></picture></a>
+  <a href="https://www.youtube.com/c/TheResearchersGuide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/youtube.b3fa8176.svg"><img src="assets/light/social/youtube.49cf2851.svg" alt="YouTube" height="52"/></picture></a>
+  <a href="https://twitter.com/RRaoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/x.7d259374.svg"><img src="assets/light/social/x.8f05d570.svg" alt="X" height="52"/></picture></a>
 </p>
 
 <p align="center">
@@ -16,24 +16,24 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 <b>Active Mobility Researcher</b> · Ph.D. IIT Guwahati · building iOS apps on the side.
 </p>
 
-<a href="https://scholar.google.co.in/citations?user=N-6tkKMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/impact.svg?v=b2f2cc55"><img src="assets/light/impact.svg?v=c6634493" alt="Research impact: 531 citations, h-index 8, 12 journal articles, 20 conference papers and talks, peer reviewer for 15 journals" width="100%"/></picture></a>
+<a href="https://scholar.google.co.in/citations?user=N-6tkKMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/impact.b2f2cc55.svg"><img src="assets/light/impact.c6634493.svg" alt="Research impact: 531 citations, h-index 8, 12 journal articles, 20 conference papers and talks, peer reviewer for 15 journals" width="100%"/></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/featured.svg?v=208d5435"><img src="assets/light/headers/featured.svg?v=d4681ea6" alt="Featured work" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/featured.208d5435.svg"><img src="assets/light/headers/featured.d4681ea6.svg" alt="Featured work" width="100%"/></picture>
 
 <p>
-<a href="https://github.com/rahul-raoniar/pysustrans"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/pysustrans.svg?v=c3ba3102"><img src="assets/light/featured/pysustrans.svg?v=dbf23721" alt="pysustrans: transportation data analytics library for Python" width="49%"/></picture></a>&nbsp;<a href="https://github.com/rahul-raoniar/distribution_fitter_streamlit_app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/distfitter.svg?v=7ac94dc5"><img src="assets/light/featured/distfitter.svg?v=fd31e69a" alt="Distribution Fitter: Streamlit web app" width="49%"/></picture></a>
-<a href="https://github.com/rahul-raoniar/Rahul_Raoniar_Blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/blogs.svg?v=ac8d632f"><img src="assets/light/featured/blogs.svg?v=ffa5f27f" alt="The Researcher's Guide: code and data for 40+ tutorials" width="49%"/></picture></a>&nbsp;<a href="https://www.youtube.com/c/TheResearchersGuide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/youtube.svg?v=5f0b6f4b"><img src="assets/light/featured/youtube.svg?v=1231294e" alt="The Researcher's Guide on YouTube: 45+ tutorial videos" width="49%"/></picture></a>
+<a href="https://github.com/rahul-raoniar/pysustrans"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/pysustrans.a194164b.svg"><img src="assets/light/featured/pysustrans.a420c33b.svg" alt="pysustrans: transportation data analytics library for Python" width="49%"/></picture></a>&nbsp;<a href="https://github.com/rahul-raoniar/distribution_fitter_streamlit_app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/distfitter.8d7214ab.svg"><img src="assets/light/featured/distfitter.0a24c788.svg" alt="Distribution Fitter: Streamlit web app" width="49%"/></picture></a>
+<a href="https://github.com/rahul-raoniar/Rahul_Raoniar_Blogs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/blogs.b884e732.svg"><img src="assets/light/featured/blogs.8955071c.svg" alt="The Researcher's Guide: code and data for 40+ tutorials" width="49%"/></picture></a>&nbsp;<a href="https://www.youtube.com/c/TheResearchersGuide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/featured/youtube.7031a816.svg"><img src="assets/light/featured/youtube.d2646b2f.svg" alt="The Researcher's Guide on YouTube: 45+ tutorial videos" width="49%"/></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/stack.svg?v=fb18fe55"><img src="assets/light/headers/stack.svg?v=539d325d" alt="Tech stack" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/stack.fb18fe55.svg"><img src="assets/light/headers/stack.539d325d.svg" alt="Tech stack" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg?v=151eabf8"><img src="assets/light/stack.svg?v=a98135be" alt="Tech stack: Python, R, Jupyter, pandas, NumPy, scikit-learn, SciPy, Plotly, QGIS, MySQL, LaTeX, Swift, SwiftUI, Xcode, iOS, Streamlit, FastAPI, Docker, Anaconda, Colab, Git, GitHub, Claude Code" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.151eabf8.svg"><img src="assets/light/stack.a98135be.svg" alt="Tech stack: Python, R, Jupyter, pandas, NumPy, scikit-learn, SciPy, Plotly, QGIS, MySQL, LaTeX, Swift, SwiftUI, Xcode, iOS, Streamlit, FastAPI, Docker, Anaconda, Colab, Git, GitHub, Claude Code" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.svg?v=9942c06a"><img src="assets/light/headers/activity.svg?v=d66c13bb" alt="GitHub activity" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.svg?v=ef3181b6"><img src="assets/light/activity.svg?v=3977cf36" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.a4f6dbfa.svg"><img src="assets/light/activity.febe6614.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.svg?v=5debbf91"><img src="assets/light/headers/writing.svg?v=d4a8ddb8" alt="Latest writing" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
 - [Plotting Traffic Crash Trend using Python, Matplotlib and Seaborn](https://medium.com/the-researchers-guide/crash-trend-plotting-using-python-matplotlib-and-seaborn-bca082d1fecf) <sub>Medium · Apr 2023</sub>

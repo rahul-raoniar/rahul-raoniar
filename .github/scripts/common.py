@@ -243,18 +243,31 @@ def write(path, content):
 
 
 def stamp_readme(path="README.md"):
-    """Append ?v=<content hash> to every local asset link so browsers fetch an image again whenever it changes."""
+    """Give every freshly built asset a content-hashed file name (banner.1a2b3c4d.svg) and point the README at it.
+
+    GitHub's raw links redirect to an address without any query string, so ?v= versions get lost and browsers keep
+    showing a cached copy. A new file name per change can't be lost. Stale hashed copies are removed.
+    """
+    import glob
     import hashlib
 
     def ver(m):
-        f = m.group(1)
-        if not os.path.exists(f):
+        base = re.sub(r"\.[0-9a-f]{8}$", "", m.group(1)) + ".svg"
+        if not os.path.exists(base):  # not rebuilt in this run: keep the current link
             return m.group(0)
-        h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
-        return f"{f}?v={h}"
+        data = open(base, "rb").read()
+        h = hashlib.sha1(data).hexdigest()[:8]
+        target = base[:-4] + f".{h}.svg"
+        for old in glob.glob(base[:-4] + ".????????.svg"):
+            if old != target:
+                os.remove(old)
+        with open(target, "wb") as fh:
+            fh.write(data)
+        os.remove(base)
+        return target
 
     s = open(path).read()
-    s2 = re.sub(r'(assets/[\w./-]+\.svg)(\?v=\w+)?', ver, s)
+    s2 = re.sub(r'(assets/[\w/-]+?(?:\.[0-9a-f]{8})?)\.svg(?:\?v=\w+)?', ver, s)
     if s2 != s:
         with open(path, "w") as fh:
             fh.write(s2)
