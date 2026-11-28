@@ -14,7 +14,7 @@ from common import NEON, brand, doc, faces, glyph, sans, wrap, width, write
 NAME = "Rahul Raoniar"
 ROLES = ["Road Safety & Active Mobility Researcher", "iOS Developer · Swift & SwiftUI",
          "Data Science Blogger & YouTuber"]
-EYEBROW = "PH.D. · RESEARCHER"
+EYEBROW = "PH.D. · ACTIVE MOBILITY RESEARCHER"
 PLACE = "Mumbai, India"
 PILL = "OPEN TO COLLABORATIONS"
 

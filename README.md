@@ -1,4 +1,4 @@
-<a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.svg?v=7bbabdcd"><img src="assets/light/banner.svg?v=032ac389" alt="Rahul Raoniar: Road Safety and Active Mobility Researcher, iOS Developer and Data Science Blogger, Mumbai, India" width="100%"/></picture></a>
+<a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.svg?v=b3ceff6d"><img src="assets/light/banner.svg?v=2330b568" alt="Rahul Raoniar: Road Safety and Active Mobility Researcher, iOS Developer and Data Science Blogger, Mumbai, India" width="100%"/></picture></a>
 
 <p align="center">
   <a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/website.svg?v=7948aafe"><img src="assets/light/social/website.svg?v=84a96f19" alt="Website" height="52"/></picture></a>
@@ -13,7 +13,7 @@
 
 <p align="center">
 I study the moments before a crash and turn that evidence into <b>safer streets for people who walk and cycle</b>.<br/>
-<b>Researcher</b> · Ph.D. IIT Guwahati · building iOS apps on the side.
+<b>Active Mobility Researcher</b> · Ph.D. IIT Guwahati · building iOS apps on the side.
 </p>
 
 <a href="https://scholar.google.co.in/citations?user=N-6tkKMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/impact.svg?v=b2f2cc55"><img src="assets/light/impact.svg?v=c6634493" alt="Research impact: 531 citations, h-index 8, 12 journal articles, 20 conference papers and talks, peer reviewer for 15 journals" width="100%"/></picture></a>
