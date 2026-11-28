@@ -1,8 +1,8 @@
 """Refresh the live parts of the profile (run daily by .github/workflows/refresh.yml).
 
-Writes the neon cards:
-  assets/activity.svg          GitHub activity: metrics, top languages, contribution heatmap
-  assets/featured/{slug}.svg   featured work cards, with live stars and forks
+Writes, in light and dark:
+  assets/{theme}/activity.svg          GitHub activity: metrics, top languages, contribution heatmap
+  assets/{theme}/featured/{slug}.svg   featured work cards, with live stars and forks
 and rewrites the "Latest writing" list in README.md from the blog and Medium feeds.
 
 Usage:
@@ -18,6 +18,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
+import common
 from common import NEON, doc, faces, glyph, octicon, sans, width, wrap, write
 
 USER = "rahul-raoniar"
@@ -129,9 +130,9 @@ def activity(data, css):
     for i, (ic, num, label, col) in enumerate(tiles):
         x, y = 24 + (i % 2) * (tw + 12), 48 + (i // 2) * (th + 12)
         o.append(f'<g class="in" style="animation-delay:{0.1 * i:.2f}s">'
-                 f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="12" fill="{t["panel2"]}" stroke="{col}" stroke-opacity=".35"/>'
+                 f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="12" fill="{t["panel2"]}" stroke="{t["border"]}"/>'
                  + octicon(ic, x + tw - 30, y + 14, col, 15) +
-                 f'<text x="{x + 16}" y="{y + 44}" font-size="30" font-weight="900" letter-spacing="-.5" fill="{col}" filter="url(#glow)">{num}</text>'
+                 f'<text x="{x + 16}" y="{y + 44}" font-size="30" font-weight="900" letter-spacing="-.5" fill="url(#g)">{num}</text>'
                  f'<text x="{x + 16}" y="{y + 66}" font-size="12" font-weight="500" fill="{t["muted"]}">{escape(label)}</text></g>')
 
     # top languages by number of repositories
@@ -303,9 +304,11 @@ def main():
     card_css = faces(sans900="".join(i[4] for i in FEATURED),
                      sans700=text + "Watch on YouTube → Visit the website Open", sans500=text + "0123456789,", sans400=text + "…")
 
-    write("assets/activity.svg", activity(data, act_css))
-    for i, item in enumerate(FEATURED):
-        write(f"assets/featured/{item[0]}.svg", card(i, item, by_name.get(item[2]), card_css))
+    for theme in common.PALETTES:
+        common.use(theme)
+        write(f"assets/{theme}/activity.svg", activity(data, act_css))
+        for i, item in enumerate(FEATURED):
+            write(f"assets/{theme}/featured/{item[0]}.svg", card(i, item, by_name.get(item[2]), card_css))
     update_readme(posts())
     print(f'public={data["public"]} stars={sum(r["stargazerCount"] for r in data["repos"])} '
           f'longest/current={streaks(data["days"])}')

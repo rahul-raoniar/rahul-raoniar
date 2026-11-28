@@ -6,6 +6,7 @@ Edit the settings in the CONTENT section, then run it again.
 """
 from xml.sax.saxutils import escape
 
+import common
 from common import NEON, brand, doc, faces, glyph, sans, wrap, width, write
 
 # ================================================================ CONTENT
@@ -49,7 +50,9 @@ SOCIAL = [  # file, label, glyph, neon colour
     ("x", "X", "x", "#1E1033"),
 ]
 
-ACCENTS = [NEON["pink"], NEON["violet"], NEON["cyan"], NEON["lime"], NEON["yellow"]]
+
+def accents():
+    return [NEON["pink"], NEON["violet"], NEON["cyan"], NEON["lime"], NEON["yellow"]]
 
 
 # ================================================================ social buttons
@@ -57,6 +60,7 @@ ACCENTS = [NEON["pink"], NEON["violet"], NEON["cyan"], NEON["lime"], NEON["yello
 def social(i, label, slug, colour, css):
     S = 56
     c = S / 2
+    colour = brand(colour, "")
     body = (f'<style>@keyframes ring{{0%{{r:20;opacity:.8}}100%{{r:27;opacity:0}}}}'
             f'.ring{{animation:ring 2.6s ease-out infinite;animation-delay:{i * 0.32:.2f}s}}</style>'
             f'<circle class="ring" cx="{c}" cy="{c}" r="20" fill="none" stroke="{colour}" stroke-width="2"/>'
@@ -77,7 +81,7 @@ def impact(css):
     o = []
     for i, (num, label) in enumerate(IMPACT):
         x = 20 + i * cw
-        col = ACCENTS[i % len(ACCENTS)]
+        col = "url(#g)"
         o.append(f'<g class="in" style="animation-delay:{0.12 * i:.2f}s">'
                  f'<text x="{x + cw / 2:.1f}" y="80" text-anchor="middle" font-size="48" font-weight="900" '
                  f'letter-spacing="-1" fill="{col}" filter="url(#glow)">{num}'
@@ -122,7 +126,7 @@ def stack(css):
     lx, cx0, cx1 = 28, 186, W - 24
     o, y, k = [], 28, 0
     for r, (row, chips) in enumerate(STACK):
-        col = ACCENTS[r % len(ACCENTS)]
+        col = accents()[r % 5]
         o.append(f'<text x="{lx}" y="{y + 22}" font-size="12" font-weight="700" letter-spacing="1.4" fill="{col}">'
                  f'{escape(row.upper())}</text>')
         x = cx0
@@ -160,16 +164,17 @@ def banner(css):
     o = ['<defs>',
          f'<clipPath id="frame"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="22"/></clipPath>',
          f'<clipPath id="floor"><rect x="0" y="{HZ}" width="{W}" height="{H - HZ}"/></clipPath>',
-         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCEBFF"/>'
-         f'<stop offset=".55" stop-color="#FFE1F0"/><stop offset="1" stop-color="#FFC9E3"/></linearGradient>',
-         f'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3F4"/>'
-         f'<stop offset="1" stop-color="#EEE8FF"/></linearGradient>',
-         '<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE14D"/>'
-         '<stop offset=".5" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF2E97"/></linearGradient>',
-         '<radialGradient id="sunglow"><stop offset="0" stop-color="#FF2E97" stop-opacity=".55"/>'
-         '<stop offset="1" stop-color="#FF2E97" stop-opacity="0"/></radialGradient>',
-         '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#FFF7FC" stop-opacity=".94"/>'
-         '<stop offset=".38" stop-color="#FFF7FC" stop-opacity=".8"/><stop offset=".6" stop-color="#FFF7FC" stop-opacity="0"/></linearGradient>',
+         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["sky"][0]}"/>'
+         f'<stop offset=".55" stop-color="{t["sky"][1]}"/><stop offset="1" stop-color="{t["sky"][2]}"/></linearGradient>',
+         f'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["ground"][0]}"/>'
+         f'<stop offset="1" stop-color="{t["ground"][1]}"/></linearGradient>',
+         f'<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["sun"][0]}"/>'
+         f'<stop offset=".5" stop-color="{t["sun"][1]}"/><stop offset="1" stop-color="{t["sun"][2]}"/></linearGradient>',
+         f'<radialGradient id="sunglow"><stop offset="0" stop-color="{t["sunglow"]}" stop-opacity=".4"/>'
+         f'<stop offset="1" stop-color="{t["sunglow"]}" stop-opacity="0"/></radialGradient>',
+         f'<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="{t["shade"]}" stop-opacity="{t["shade_op"][0]}"/>'
+         f'<stop offset=".38" stop-color="{t["shade"]}" stop-opacity="{t["shade_op"][1]}"/>'
+         f'<stop offset=".6" stop-color="{t["shade"]}" stop-opacity="0"/></linearGradient>',
          '<linearGradient id="fadeup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
          '<stop offset=".35" stop-color="#fff"/></linearGradient>',
          f'<mask id="floorfade"><rect x="0" y="{HZ}" width="{W}" height="{H - HZ}" fill="url(#fadeup)"/></mask>',
@@ -197,7 +202,7 @@ def banner(css):
     stars = [(560, 40), (610, 96), (660, 28), (720, 70), (780, 34), (990, 44), (1050, 90), (1100, 30), (1160, 70),
              (1180, 140), (620, 160), (1130, 180), (700, 130), (1040, 150), (840, 24), (930, 72)]
     for i, (x, y) in enumerate(stars):
-        o.append(f'<circle class="tw" style="animation-delay:{i * .31:.2f}s" cx="{x}" cy="{y}" r="{1.2 + (i % 3) * .5:.1f}" fill="#C084FC"/>')
+        o.append(f'<circle class="tw" style="animation-delay:{i * .31:.2f}s" cx="{x}" cy="{y}" r="{1.2 + (i % 3) * .5:.1f}" fill="{t["star"]}"/>')
 
     # sun
     o.append(f'<circle cx="{VX}" cy="{HZ - 40}" r="190" fill="url(#sunglow)"/>'
@@ -207,23 +212,23 @@ def banner(css):
     ridge_l = f"M560 {HZ} L640 {HZ - 46} L690 {HZ - 22} L760 {HZ - 78} L820 {HZ - 30} L860 {HZ}"
     ridge_r = f"M900 {HZ} L960 {HZ - 40} L1010 {HZ - 18} L1080 {HZ - 70} L1140 {HZ - 34} L1200 {HZ - 56} L1200 {HZ}"
     for d in (ridge_l, ridge_r):
-        o.append(f'<path d="{d} Z" fill="#EBDDFF"/>'
+        o.append(f'<path d="{d} Z" fill="{t["mtn"]}"/>'
                  f'<path d="{d}" fill="none" stroke="{t["violet"]}" stroke-width="2" filter="url(#glow)"/>')
 
     # floor and perspective grid
     o.append(f'<rect x="0" y="{HZ}" width="{W}" height="{H - HZ}" fill="url(#ground)"/>')
-    o.append(f'<g clip-path="url(#floor)" mask="url(#floorfade)" stroke="{t["pink"]}" stroke-width="1.4" opacity=".75">')
+    o.append(f'<g clip-path="url(#floor)" mask="url(#floorfade)" stroke="{t["grid"]}" stroke-width="1.2" opacity=".55">')
     for k in range(-14, 15):
         bx = VX + k * 120
         o.append(f'<path d="M{VX} {HZ} L{bx} {H}"/>')
     for i in range(8):
         o.append(f'<path class="hl" style="animation-delay:{-i * 0.4:.1f}s" d="M0 {HZ} H{W}"/>')
     o.append('</g>')
-    o.append(f'<path d="M0 {HZ} H{W}" stroke="{t["pink"]}" stroke-width="2" filter="url(#glow)"/>')
+    o.append(f'<path d="M0 {HZ} H{W}" stroke="{t["grid"]}" stroke-width="2" filter="url(#glow)"/>')
 
     # road with glowing edges, moving centre line and light trails
     L, R = VX - 360, VX + 360
-    o.append(f'<path d="M{VX - 6} {HZ} L{L} {H} L{R} {H} L{VX + 6} {HZ} Z" fill="#CDBDF7"/>'
+    o.append(f'<path d="M{VX - 6} {HZ} L{L} {H} L{R} {H} L{VX + 6} {HZ} Z" fill="{t["road"]}"/>'
              f'<g fill="none" stroke-width="2.5" filter="url(#glow)">'
              f'<path d="M{VX - 6} {HZ} L{L} {H}" stroke="{t["cyan"]}"/>'
              f'<path d="M{VX + 6} {HZ} L{R} {H}" stroke="{t["cyan"]}"/></g>'
@@ -246,12 +251,12 @@ def banner(css):
         f0, f1 = (i + .2) / 9, (i + .75) / 9
         xa0, xb0 = VX - hw0 + 2 * hw0 * f0, VX - hw0 + 2 * hw0 * f1
         xa1, xb1 = VX - hw1 + 2 * hw1 * f0, VX - hw1 + 2 * hw1 * f1
-        o.append(f'<path d="M{xa0:.1f} {zy0} L{xb0:.1f} {zy0} L{xb1:.1f} {zy1} L{xa1:.1f} {zy1} Z" fill="#FFFFFF" opacity=".95"/>')
+        o.append(f'<path d="M{xa0:.1f} {zy0} L{xb0:.1f} {zy0} L{xb1:.1f} {zy1} L{xa1:.1f} {zy1} Z" fill="{t["zebra"]}" opacity=".95"/>')
 
     # pedestrian signal glowing by the road
     sx, sy = 1150, 210
-    o.append(f'<rect x="{sx - 2}" y="{sy + 40}" width="4" height="{H - sy - 40}" fill="#A78BFA"/>'
-             f'<rect x="{sx - 20}" y="{sy - 34}" width="40" height="78" rx="8" fill="#FFFFFF" stroke="{t["violet"]}" stroke-width="1.5"/>'
+    o.append(f'<rect x="{sx - 2}" y="{sy + 40}" width="4" height="{H - sy - 40}" fill="{t["pole"]}"/>'
+             f'<rect x="{sx - 20}" y="{sy - 34}" width="40" height="78" rx="8" fill="{t["sigbox"]}" stroke="{t["violet"]}" stroke-width="1.5"/>'
              f'<circle cx="{sx}" cy="{sy - 14}" r="9" fill="#FF2E4D" opacity=".18"/>'
              f'<g class="blink" filter="url(#glow)" transform="translate({sx - 1} {sy + 20}) scale(1.6)" fill="{t["lime"]}">'
              f'<path d="{WALKER}"/></g>')
@@ -263,7 +268,7 @@ def banner(css):
     X = 64
     pill_w = 36 + width(sans(700), PILL, 11.5) + 1.4 * len(PILL) + 14
     o.append(f'<g transform="translate({X} 62)">'
-             f'<rect x="0.5" y="0.5" width="{pill_w:.1f}" height="28" rx="14" fill="#ECFDF3" stroke="{t["lime"]}" stroke-opacity=".6"/>'
+             f'<rect x="0.5" y="0.5" width="{pill_w:.1f}" height="28" rx="14" fill="{t["pill"]}" stroke="{t["lime"]}" stroke-opacity=".6"/>'
              f'<circle class="pulse" cx="17" cy="14.5" r="5" fill="{t["lime"]}"/>'
              f'<circle cx="17" cy="14.5" r="4.5" fill="{t["lime"]}" filter="url(#glow)"/>'
              f'<text x="31" y="19" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t["lime"]}">{escape(PILL)}</text></g>')
@@ -308,13 +313,16 @@ def main():
     head_css = faces(sans900="".join(HEADERS.values()))
     stack_css = faces(sans700="".join(r.upper() for r, _ in STACK), sans500="".join(c[0] for _, g in STACK for c in g))
 
-    write("assets/banner.svg", banner(banner_css))
-    write("assets/impact.svg", impact(impact_css))
-    write("assets/stack.svg", stack(stack_css))
-    for key, title in HEADERS.items():
-        write(f"assets/headers/{key}.svg", header(title, head_css))
-    for i, (fname, label, slug, colour) in enumerate(SOCIAL):
-        write(f"assets/social/{fname}.svg", social(i, label, slug, colour, ""))
+    for theme in common.PALETTES:
+        common.use(theme)
+        d = f"assets/{theme}"
+        write(f"{d}/banner.svg", banner(banner_css))
+        write(f"{d}/impact.svg", impact(impact_css))
+        write(f"{d}/stack.svg", stack(stack_css))
+        for key, title in HEADERS.items():
+            write(f"{d}/headers/{key}.svg", header(title, head_css))
+        for i, (fname, label, slug, colour) in enumerate(SOCIAL):
+            write(f"{d}/social/{fname}.svg", social(i, label, slug, colour, ""))
     print("static assets written")
 
 

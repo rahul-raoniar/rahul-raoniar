@@ -12,19 +12,41 @@ from fontTools.varLib import instancer
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 
-# One neon theme. Every card is its own dark panel, so it reads on GitHub's light and dark pages alike.
-NEON = dict(bg="#FFFFFF", panel="#FFFFFF", panel2="rgba(124,58,237,.06)", border="#E4D7FB", text="#1E1033",
-            muted="#5B5478", faint="#8A84A8", pink="#FF2E97", violet="#7C3AED", cyan="#06B6D4", lime="#16A34A",
-            yellow="#F59E0B", orange="#F97316", track="rgba(124,58,237,.12)",
-            heat=["#F1ECFB", "#D8B4FE", "#A855F7", "#FF2E97", "#06B6D4"])
-# bright panel background: blush pink -> lavender -> aqua
-BG_STOPS = (("0", "#FFF0F8"), (".5", "#F5F1FF"), ("1", "#E9FBFF"))
-GRAD = ("#FF2E97", "#8B5CF6", "#06B6D4")  # pink, violet, cyan
+# Two professional themes that follow the visitor's GitHub setting, sharing one indigo -> violet -> sky accent.
+# Call use("light") or use("dark") before building; NEON, GRAD and BG_STOPS then hold that theme's values.
+PALETTES = {
+    "light": dict(
+        bg="#FFFFFF", panel="#FFFFFF", panel2="#F6F8FC", border="#E2E8F0", text="#0F172A", muted="#475569",
+        faint="#94A3B8", pink="#6366F1", violet="#7C3AED", cyan="#0EA5E9", lime="#059669", yellow="#D97706",
+        orange="#EA580C", track="#EEF2F7", heat=["#EEF2F7", "#C7D2FE", "#A5B4FC", "#818CF8", "#4F46E5"],
+        grad=("#4F46E5", "#7C3AED", "#0EA5E9"),
+        bg_stops=(("0", "#FFFFFF"), (".6", "#FBFCFF"), ("1", "#F4F6FF")), shine=(".07", ".06"), glow=".28",
+        # banner scene
+        sky=("#FAFBFF", "#EEF2FF", "#E0E7FF"), ground=("#E8ECFF", "#F8FAFF"), shade="#FFFFFF", shade_op=(".96", ".85"),
+        mtn="#E0E7FF", road="#D4DBFB", sigbox="#FFFFFF", pole="#A5B4FC", pill="#ECFDF5", star="#A5B4FC",
+        grid="#818CF8", zebra="#FFFFFF", sun=("#FDBA74", "#F472B6", "#A78BFA"), sunglow="#A78BFA"),
+    "dark": dict(
+        bg="#0B1020", panel="#111827", panel2="#161F33", border="#263043", text="#F8FAFC", muted="#A3AEC2",
+        faint="#64748B", pink="#818CF8", violet="#A78BFA", cyan="#38BDF8", lime="#34D399", yellow="#FBBF24",
+        orange="#FB923C", track="#1E293B", heat=["#1A2234", "#283A7A", "#3B4FB8", "#6366F1", "#A5B4FC"],
+        grad=("#818CF8", "#A78BFA", "#38BDF8"),
+        bg_stops=(("0", "#111827"), (".6", "#121A2E"), ("1", "#161A3A")), shine=(".14", ".10"), glow=".55",
+        sky=("#0B1020", "#141A3A", "#2A1E5C"), ground=("#1C1A4A", "#0B1020"), shade="#0B1020", shade_op=(".96", ".85"),
+        mtn="#151B3D", road="#121735", sigbox="#0B1020", pole="#3B4270", pill="#0F2A1E", star="#FFFFFF",
+        grid="#818CF8", zebra="#E5E7EB", sun=("#FDBA74", "#F472B6", "#A78BFA"), sunglow="#8B5CF6"),
+}
+NEON = dict(PALETTES["light"])
+GRAD = NEON["grad"]
+BG_STOPS = NEON["bg_stops"]
+THEME = "light"
 
-# kept so older callers keep working; both names map to the neon theme
-THEMES = {"neon": dict(card=NEON["panel"], card2=NEON["panel2"], border=NEON["border"], text=NEON["text"],
-                       muted=NEON["muted"], faint=NEON["faint"], accent=NEON["cyan"], accent2=NEON["lime"],
-                       warm=NEON["pink"], track=NEON["track"], heat=NEON["heat"])}
+
+def use(theme):
+    global GRAD, BG_STOPS, THEME
+    NEON.clear()
+    NEON.update(PALETTES[theme])
+    GRAD, BG_STOPS, THEME = NEON["grad"], NEON["bg_stops"], theme
+
 
 SANS_STACK = '"DMS",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'
 SERIF_STACK = '"FRA",Georgia,"Times New Roman",serif'
@@ -118,7 +140,9 @@ def lum(hexc):
 
 def brand(colour, theme):
     """Keep brand colours legible: near-black glyphs turn light on dark cards."""
-    if lum(colour) > 0.85:  # white glyphs (Medium, X, GitHub, Apple) turn dark on light cards
+    if THEME == "light" and lum(colour) > 0.85:
+        return NEON["text"]
+    if THEME == "dark" and lum(colour) < 0.2:
         return NEON["text"]
     return colour
 
@@ -169,7 +193,9 @@ def grad_defs(gid="g", animate=True, x2=1, dur=6):
 def glow_filter(fid="glow", sd=4, strength=1):
     merges = "".join('<feMergeNode in="b"/>' for _ in range(strength))
     return (f'<filter id="{fid}" x="-50%" y="-50%" width="200%" height="200%">'
-            f'<feGaussianBlur stdDeviation="{sd}" result="b"/><feMerge>{merges}'
+            f'<feGaussianBlur stdDeviation="{sd}" result="b0"/>'
+            f'<feComponentTransfer in="b0" result="b"><feFuncA type="linear" slope="{NEON["glow"]}"/></feComponentTransfer>'
+            f'<feMerge>{merges}'
             f'<feMergeNode in="SourceGraphic"/></feMerge></filter>')
 
 
@@ -178,9 +204,9 @@ def panel(w, h, rx=18, gid="g", border_anim=True):
     t = NEON
     stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in BG_STOPS)
     o = (f'<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>'
-         f'<radialGradient id="bgshine" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#FF2E97" stop-opacity=".14"/>'
+         f'<radialGradient id="bgshine" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="{GRAD[1]}" stop-opacity="{NEON["shine"][0]}"/>'
          f'<stop offset="1" stop-color="#FF2E97" stop-opacity="0"/></radialGradient>'
-         f'<radialGradient id="bgshine2" cx="0" cy="1" r=".8"><stop offset="0" stop-color="#22D3EE" stop-opacity=".16"/>'
+         f'<radialGradient id="bgshine2" cx="0" cy="1" r=".8"><stop offset="0" stop-color="{GRAD[2]}" stop-opacity="{NEON["shine"][1]}"/>'
          f'<stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs>'
          f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgg)"/>'
          f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgshine)"/>'
