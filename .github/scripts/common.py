@@ -12,15 +12,17 @@ from fontTools.varLib import instancer
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 
-# Two themes that sit on GitHub's own light and dark page colours.
-THEMES = {
-    "light": dict(card="#F6F8FA", card2="#FFFFFF", border="#D1D9E0", text="#1F2328", muted="#59636E",
-                  faint="#818B98", accent="#1D6F9C", accent2="#1A7F5A", warm="#D9623F", track="#E3E8ED",
-                  heat=["#EBEFF2", "#BFE0F2", "#7FC0E4", "#3A97CC", "#1D6F9C"]),
-    "dark": dict(card="#151B23", card2="#0D1117", border="#3D444D", text="#F0F6FC", muted="#9198A1",
-                 faint="#6E7681", accent="#6CC3F0", accent2="#56C98F", warm="#F08A6A", track="#262C36",
-                 heat=["#1C222B", "#123A52", "#1B5F86", "#2F8EC2", "#6CC3F0"]),
-}
+# One neon theme. Every card is its own dark panel, so it reads on GitHub's light and dark pages alike.
+NEON = dict(bg="#07060F", panel="#0E0B1F", panel2="#151131", border="#2A2450", text="#F5F3FF", muted="#A7A3C2",
+            faint="#6B6788", pink="#FF2E97", violet="#8B5CF6", cyan="#22D3EE", lime="#A3FF12", yellow="#FFE14D",
+            orange="#FF8A3D", track="#1E1A3A",
+            heat=["#1A1733", "#3B1E6E", "#7C2BD9", "#E13CC0", "#22D3EE"])
+GRAD = ("#FF2E97", "#8B5CF6", "#22D3EE")  # pink, violet, cyan
+
+# kept so older callers keep working; both names map to the neon theme
+THEMES = {"neon": dict(card=NEON["panel"], card2=NEON["panel2"], border=NEON["border"], text=NEON["text"],
+                       muted=NEON["muted"], faint=NEON["faint"], accent=NEON["cyan"], accent2=NEON["lime"],
+                       warm=NEON["pink"], track=NEON["track"], heat=NEON["heat"])}
 
 SANS_STACK = '"DMS",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'
 SERIF_STACK = '"FRA",Georgia,"Times New Roman",serif'
@@ -114,8 +116,8 @@ def lum(hexc):
 
 def brand(colour, theme):
     """Keep brand colours legible: near-black glyphs turn light on dark cards."""
-    if theme == "dark" and lum(colour) < 0.2:
-        return THEMES["dark"]["text"]
+    if lum(colour) < 0.2:
+        return NEON["text"]
     return colour
 
 
@@ -127,6 +129,9 @@ def glyph(slug, colour, theme):
     """Inner markup for a 24x24 glyph."""
     if slug == "globe":
         return GLOBE.format(c=brand(colour, theme))
+    if slug == "medium":  # the current three-ellipse mark reads better than the filled square
+        return (f'<g fill="{brand(colour, theme)}"><ellipse cx="6.8" cy="12" rx="6.3" ry="6.6"/>'
+                f'<ellipse cx="16.8" cy="12" rx="3.1" ry="6.1"/><ellipse cx="22.2" cy="12" rx="1.2" ry="5.5"/></g>')
     return f'<path fill="{brand(colour, theme)}" d="{si(slug)}"/>'
 
 
@@ -146,17 +151,50 @@ def octicon(name, x, y, colour, size=14):
             f'<path d="{OCT[name]}"/></g>')
 
 
+# ---------------------------------------------------------------- neon helpers
+
+def grad_defs(gid="g", animate=True, x2=1, dur=6):
+    """Pink-violet-cyan gradient that slowly sweeps sideways."""
+    a, b, c = GRAD
+    anim = (f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;-1 0" '
+            f'dur="{dur}s" repeatCount="indefinite"/>') if animate else ""
+    stops = "".join(f'<stop offset="{o}" stop-color="{col}"/>' for o, col in
+                    ((0, a), (0.17, b), (0.33, c), (0.5, a), (0.67, b), (0.83, c), (1, a)))
+    return (f'<linearGradient id="{gid}" x1="0" y1="0" x2="{2 * x2}" y2="0" gradientUnits="objectBoundingBox" '
+            f'spreadMethod="repeat">{stops}{anim}</linearGradient>')
+
+
+def glow_filter(fid="glow", sd=4, strength=1):
+    merges = "".join('<feMergeNode in="b"/>' for _ in range(strength))
+    return (f'<filter id="{fid}" x="-50%" y="-50%" width="200%" height="200%">'
+            f'<feGaussianBlur stdDeviation="{sd}" result="b"/><feMerge>{merges}'
+            f'<feMergeNode in="SourceGraphic"/></feMerge></filter>')
+
+
+def panel(w, h, rx=18, gid="g", border_anim=True):
+    """Dark panel with an animated neon gradient border."""
+    t = NEON
+    o = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="{t["panel"]}"/>'
+         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>')
+    if border_anim:
+        per = 2 * (w + h)
+        o += (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="none" stroke="url(#{gid})" '
+              f'stroke-width="2" stroke-dasharray="{per * 0.22:.0f} {per * 0.78:.0f}" stroke-linecap="round" filter="url(#glow)">'
+              f'<animate attributeName="stroke-dashoffset" values="0;{-per:.0f}" dur="8s" repeatCount="indefinite"/></rect>')
+    return o
+
+
 # ---------------------------------------------------------------- document
 
 def doc(w, h, title, css, body, theme, frame=True, desc=None):
-    t = THEMES[theme]
-    fr = (f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t["card"]}" '
-          f'stroke="{t["border"]}"/>') if frame else ""
+    fr = panel(w, h) if frame else ""
     d = f"<desc>{escape(desc)}</desc>" if desc else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img"><title>{escape(title)}</title>{d}<style>{css}'
+            f'role="img"><title>{escape(title)}</title>{d}<defs>{grad_defs()}{glow_filter()}</defs><style>{css}'
             f'text{{font-family:{SANS_STACK}}}.serif{{font-family:{SERIF_STACK}}}'
             
+            f'@keyframes in{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}'
+            f'.in{{animation:in .8s cubic-bezier(.2,.8,.2,1) both}}'
             f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
             f'{fr}{body}</svg>')
 
