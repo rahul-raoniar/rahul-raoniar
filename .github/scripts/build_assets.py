@@ -204,8 +204,8 @@ def banner(theme, css):
     for x in range(560, 1200, 46):
         if not 860 <= x <= 1020:
             o.append(f'<rect x="{x}" y="285" width="24" height="3" rx="1.5" fill="{p["lane"]}" opacity="0.8"/>')
-    for i in range(7):
-        o.append(f'<rect x="{878 + i * 19}" y="250" width="11" height="66" fill="{p["stripe"]}" opacity="0.92"/>')
+    for i in range(6):  # zebra bars run parallel to the road, stacked across it
+        o.append(f'<rect x="882" y="{251 + i * 11}" width="118" height="6" rx="1" fill="{p["stripe"]}" opacity="0.92"/>')
     o.append(f'<rect x="1018" y="250" width="4" height="66" fill="{p["stripe"]}" opacity="0.7"/>')  # stop line
     o.append('<rect x="499" y="226" width="200" height="100" fill="url(#fade)"/>')
 
