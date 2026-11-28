@@ -211,8 +211,8 @@ def card(i, item, repo, css):
     t = NEON
     W, H = 410, 170
     desc = desc or (repo or {}).get("description") or ""
-    o = [f'<circle cx="46" cy="46" r="24" fill="{t["panel2"]}" stroke="{colour}" stroke-width="1.6" filter="url(#glow)"/>'
-         f'<circle cx="46" cy="46" r="24" fill="{t["panel2"]}"/>'
+    o = [f'<circle cx="46" cy="46" r="24" fill="{t["panel"]}" stroke="{colour}" stroke-width="1.6" filter="url(#glow)"/>'
+         f'<circle cx="46" cy="46" r="24" fill="{t["panel"]}"/>'
          f'<circle cx="46" cy="46" r="24" fill="none" stroke="{colour}" stroke-width="1.6"/>'
          f'<svg x="34" y="34" width="24" height="24" viewBox="0 0 24 24">{glyph(gl, colour, "neon")}</svg>',
          f'<text x="84" y="38" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="{colour}">{escape(kicker)}</text>',

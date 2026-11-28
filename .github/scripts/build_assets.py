@@ -160,16 +160,16 @@ def banner(css):
     o = ['<defs>',
          f'<clipPath id="frame"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="22"/></clipPath>',
          f'<clipPath id="floor"><rect x="0" y="{HZ}" width="{W}" height="{H - HZ}"/></clipPath>',
-         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["bg"]}"/>'
-         f'<stop offset=".55" stop-color="#160A33"/><stop offset="1" stop-color="#3A0F4F"/></linearGradient>',
-         f'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B0838"/>'
-         f'<stop offset="1" stop-color="{t["bg"]}"/></linearGradient>',
+         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24106B"/>'
+         f'<stop offset=".55" stop-color="#4A1690"/><stop offset="1" stop-color="#9B1F8C"/></linearGradient>',
+         f'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A0F72"/>'
+         f'<stop offset="1" stop-color="#1A1A6E"/></linearGradient>',
          '<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE14D"/>'
          '<stop offset=".5" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF2E97"/></linearGradient>',
          '<radialGradient id="sunglow"><stop offset="0" stop-color="#FF2E97" stop-opacity=".55"/>'
          '<stop offset="1" stop-color="#FF2E97" stop-opacity="0"/></radialGradient>',
-         '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#07060F" stop-opacity=".97"/>'
-         '<stop offset=".38" stop-color="#07060F" stop-opacity=".9"/><stop offset=".6" stop-color="#07060F" stop-opacity="0"/></linearGradient>',
+         '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#1E0F5E" stop-opacity=".92"/>'
+         '<stop offset=".38" stop-color="#26106A" stop-opacity=".75"/><stop offset=".6" stop-color="#26106A" stop-opacity="0"/></linearGradient>',
          '<linearGradient id="fadeup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
          '<stop offset=".35" stop-color="#fff"/></linearGradient>',
          f'<mask id="floorfade"><rect x="0" y="{HZ}" width="{W}" height="{H - HZ}" fill="url(#fadeup)"/></mask>',
@@ -207,7 +207,7 @@ def banner(css):
     ridge_l = f"M560 {HZ} L640 {HZ - 46} L690 {HZ - 22} L760 {HZ - 78} L820 {HZ - 30} L860 {HZ}"
     ridge_r = f"M900 {HZ} L960 {HZ - 40} L1010 {HZ - 18} L1080 {HZ - 70} L1140 {HZ - 34} L1200 {HZ - 56} L1200 {HZ}"
     for d in (ridge_l, ridge_r):
-        o.append(f'<path d="{d} Z" fill="#0C0820"/>'
+        o.append(f'<path d="{d} Z" fill="#2A0E5E"/>'
                  f'<path d="{d}" fill="none" stroke="{t["violet"]}" stroke-width="2" filter="url(#glow)"/>')
 
     # floor and perspective grid
@@ -223,7 +223,7 @@ def banner(css):
 
     # road with glowing edges, moving centre line and light trails
     L, R = VX - 360, VX + 360
-    o.append(f'<path d="M{VX - 6} {HZ} L{L} {H} L{R} {H} L{VX + 6} {HZ} Z" fill="#0A0716"/>'
+    o.append(f'<path d="M{VX - 6} {HZ} L{L} {H} L{R} {H} L{VX + 6} {HZ} Z" fill="#1A0E4A"/>'
              f'<g fill="none" stroke-width="2.5" filter="url(#glow)">'
              f'<path d="M{VX - 6} {HZ} L{L} {H}" stroke="{t["cyan"]}"/>'
              f'<path d="M{VX + 6} {HZ} L{R} {H}" stroke="{t["cyan"]}"/></g>'
@@ -251,7 +251,7 @@ def banner(css):
     # pedestrian signal glowing by the road
     sx, sy = 1150, 210
     o.append(f'<rect x="{sx - 2}" y="{sy + 40}" width="4" height="{H - sy - 40}" fill="#3A3360"/>'
-             f'<rect x="{sx - 20}" y="{sy - 34}" width="40" height="78" rx="8" fill="#0A0716" stroke="{t["violet"]}" stroke-width="1.5"/>'
+             f'<rect x="{sx - 20}" y="{sy - 34}" width="40" height="78" rx="8" fill="#1A0E4A" stroke="{t["violet"]}" stroke-width="1.5"/>'
              f'<circle cx="{sx}" cy="{sy - 14}" r="9" fill="#FF2E4D" opacity=".18"/>'
              f'<g class="blink" filter="url(#glow)" transform="translate({sx - 1} {sy + 20}) scale(1.6)" fill="{t["lime"]}">'
              f'<path d="{WALKER}"/></g>')
@@ -263,7 +263,7 @@ def banner(css):
     X = 64
     pill_w = 36 + width(sans(700), PILL, 11.5) + 1.4 * len(PILL) + 14
     o.append(f'<g transform="translate({X} 62)">'
-             f'<rect x="0.5" y="0.5" width="{pill_w:.1f}" height="28" rx="14" fill="#0E1A0A" stroke="{t["lime"]}" stroke-opacity=".6"/>'
+             f'<rect x="0.5" y="0.5" width="{pill_w:.1f}" height="28" rx="14" fill="#1E3A1A" stroke="{t["lime"]}" stroke-opacity=".6"/>'
              f'<circle class="pulse" cx="17" cy="14.5" r="5" fill="{t["lime"]}"/>'
              f'<circle cx="17" cy="14.5" r="4.5" fill="{t["lime"]}" filter="url(#glow)"/>'
              f'<text x="31" y="19" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t["lime"]}">{escape(PILL)}</text></g>')

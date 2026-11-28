@@ -13,10 +13,12 @@ from fontTools.varLib import instancer
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 
 # One neon theme. Every card is its own dark panel, so it reads on GitHub's light and dark pages alike.
-NEON = dict(bg="#07060F", panel="#0E0B1F", panel2="#151131", border="#2A2450", text="#F5F3FF", muted="#A7A3C2",
-            faint="#6B6788", pink="#FF2E97", violet="#8B5CF6", cyan="#22D3EE", lime="#A3FF12", yellow="#FFE14D",
-            orange="#FF8A3D", track="#1E1A3A",
-            heat=["#1A1733", "#3B1E6E", "#7C2BD9", "#E13CC0", "#22D3EE"])
+NEON = dict(bg="#1A0B4A", panel="#2A1466", panel2="rgba(255,255,255,.08)", border="#5B46A8", text="#FFFFFF",
+            muted="#D4CEF2", faint="#A79FD6", pink="#FF2E97", violet="#8B5CF6", cyan="#22D3EE", lime="#A3FF12", yellow="#FFE14D",
+            orange="#FF8A3D", track="rgba(255,255,255,.14)",
+            heat=["rgba(255,255,255,.10)", "#6D3BD9", "#B04BF2", "#FF2E97", "#22D3EE"])
+# vivid panel background: deep violet -> indigo -> magenta
+BG_STOPS = (("0", "#3A1580"), (".5", "#1E2A8C"), ("1", "#6A1580"))
 GRAD = ("#FF2E97", "#8B5CF6", "#22D3EE")  # pink, violet, cyan
 
 # kept so older callers keep working; both names map to the neon theme
@@ -174,7 +176,15 @@ def glow_filter(fid="glow", sd=4, strength=1):
 def panel(w, h, rx=18, gid="g", border_anim=True):
     """Dark panel with an animated neon gradient border."""
     t = NEON
-    o = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="{t["panel"]}"/>'
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in BG_STOPS)
+    o = (f'<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>'
+         f'<radialGradient id="bgshine" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#FF2E97" stop-opacity=".35"/>'
+         f'<stop offset="1" stop-color="#FF2E97" stop-opacity="0"/></radialGradient>'
+         f'<radialGradient id="bgshine2" cx="0" cy="1" r=".8"><stop offset="0" stop-color="#22D3EE" stop-opacity=".22"/>'
+         f'<stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs>'
+         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgg)"/>'
+         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgshine)"/>'
+         f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgshine2)"/>'
          f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>')
     if border_anim:
         per = 2 * (w + h)
