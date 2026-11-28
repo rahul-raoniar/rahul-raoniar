@@ -13,13 +13,13 @@ from fontTools.varLib import instancer
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 
 # One neon theme. Every card is its own dark panel, so it reads on GitHub's light and dark pages alike.
-NEON = dict(bg="#1A0B4A", panel="#2A1466", panel2="rgba(255,255,255,.08)", border="#5B46A8", text="#FFFFFF",
-            muted="#D4CEF2", faint="#A79FD6", pink="#FF2E97", violet="#8B5CF6", cyan="#22D3EE", lime="#A3FF12", yellow="#FFE14D",
-            orange="#FF8A3D", track="rgba(255,255,255,.14)",
-            heat=["rgba(255,255,255,.10)", "#6D3BD9", "#B04BF2", "#FF2E97", "#22D3EE"])
-# vivid panel background: deep violet -> indigo -> magenta
-BG_STOPS = (("0", "#3A1580"), (".5", "#1E2A8C"), ("1", "#6A1580"))
-GRAD = ("#FF2E97", "#8B5CF6", "#22D3EE")  # pink, violet, cyan
+NEON = dict(bg="#FFFFFF", panel="#FFFFFF", panel2="rgba(124,58,237,.06)", border="#E4D7FB", text="#1E1033",
+            muted="#5B5478", faint="#8A84A8", pink="#FF2E97", violet="#7C3AED", cyan="#06B6D4", lime="#16A34A",
+            yellow="#F59E0B", orange="#F97316", track="rgba(124,58,237,.12)",
+            heat=["#F1ECFB", "#D8B4FE", "#A855F7", "#FF2E97", "#06B6D4"])
+# bright panel background: blush pink -> lavender -> aqua
+BG_STOPS = (("0", "#FFF0F8"), (".5", "#F5F1FF"), ("1", "#E9FBFF"))
+GRAD = ("#FF2E97", "#8B5CF6", "#06B6D4")  # pink, violet, cyan
 
 # kept so older callers keep working; both names map to the neon theme
 THEMES = {"neon": dict(card=NEON["panel"], card2=NEON["panel2"], border=NEON["border"], text=NEON["text"],
@@ -118,7 +118,7 @@ def lum(hexc):
 
 def brand(colour, theme):
     """Keep brand colours legible: near-black glyphs turn light on dark cards."""
-    if lum(colour) < 0.2:
+    if lum(colour) > 0.85:  # white glyphs (Medium, X, GitHub, Apple) turn dark on light cards
         return NEON["text"]
     return colour
 
@@ -178,9 +178,9 @@ def panel(w, h, rx=18, gid="g", border_anim=True):
     t = NEON
     stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in BG_STOPS)
     o = (f'<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>'
-         f'<radialGradient id="bgshine" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#FF2E97" stop-opacity=".35"/>'
+         f'<radialGradient id="bgshine" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#FF2E97" stop-opacity=".14"/>'
          f'<stop offset="1" stop-color="#FF2E97" stop-opacity="0"/></radialGradient>'
-         f'<radialGradient id="bgshine2" cx="0" cy="1" r=".8"><stop offset="0" stop-color="#22D3EE" stop-opacity=".22"/>'
+         f'<radialGradient id="bgshine2" cx="0" cy="1" r=".8"><stop offset="0" stop-color="#22D3EE" stop-opacity=".16"/>'
          f'<stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs>'
          f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgg)"/>'
          f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{rx}" fill="url(#bgshine)"/>'

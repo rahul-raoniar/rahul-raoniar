@@ -25,28 +25,28 @@ HEADERS = {"featured": "Featured work", "stack": "Tech stack", "activity": "GitH
            "writing": "Latest writing"}
 
 STACK = [  # row label, [(label, simple-icons slug, colour)]
-    ("Research & data", [("Python", "python", "#4B8BFF"), ("R", "r", "#4FA3FF"), ("Jupyter", "jupyter", "#FF8A3D"),
+    ("Research & data", [("Python", "python", "#3776AB"), ("R", "r", "#276DC3"), ("Jupyter", "jupyter", "#FF8A3D"),
                          ("pandas", "pandas", "#B794FF"), ("NumPy", "numpy", "#4DD0FF"),
                          ("scikit-learn", "scikitlearn", "#FFA53D"), ("SciPy", "scipy", "#8CAAE6"),
                          ("Plotly", "plotly", "#8F8BFF")]),
-    ("Maps & writing", [("QGIS", "qgis", "#7DDB4A"), ("MySQL", "mysql", "#5AA9E6"), ("LaTeX", "latex", "#2DD4BF")]),
+    ("Maps & writing", [("QGIS", "qgis", "#589632"), ("MySQL", "mysql", "#5AA9E6"), ("LaTeX", "latex", "#2DD4BF")]),
     ("iOS", [("Swift", "swift", "#FF6A3D"), ("SwiftUI", "swift", "#3B9BFF"), ("Xcode", "xcode", "#3BA0FF"),
-             ("iOS", "apple", "#F5F3FF")]),
+             ("iOS", "apple", "#1E1033")]),
     ("Ship & tools", [("Streamlit", "streamlit", "#FF4B6B"), ("FastAPI", "fastapi", "#22D3B4"),
-                      ("Docker", "docker", "#3BAFFF"), ("Anaconda", "anaconda", "#6BDB4A"),
-                      ("Colab", "googlecolab", "#FFC23D"), ("Git", "git", "#FF6A4D"),
-                      ("GitHub", "github", "#F5F3FF"), ("Claude Code", "claude", "#FF8F6B")]),
+                      ("Docker", "docker", "#3BAFFF"), ("Anaconda", "anaconda", "#44A833"),
+                      ("Colab", "googlecolab", "#F9AB00"), ("Git", "git", "#FF6A4D"),
+                      ("GitHub", "github", "#1E1033"), ("Claude Code", "claude", "#FF8F6B")]),
 ]
 
 SOCIAL = [  # file, label, glyph, neon colour
-    ("website", "Website", "globe", "#22D3EE"),
+    ("website", "Website", "globe", "#06B6D4"),
     ("googlescholar", "Google Scholar", "googlescholar", "#4D9BFF"),
     ("researchgate", "ResearchGate", "researchgate", "#00E5CC"),
-    ("orcid", "ORCID", "orcid", "#A3FF12"),
+    ("orcid", "ORCID", "orcid", "#7CB518"),
     ("linkedin", "LinkedIn", "linkedin", "#3BA7FF"),
-    ("medium", "Medium", "medium", "#F5F3FF"),
+    ("medium", "Medium", "medium", "#1E1033"),
     ("youtube", "YouTube", "youtube", "#FF3B5C"),
-    ("x", "X", "x", "#F5F3FF"),
+    ("x", "X", "x", "#1E1033"),
 ]
 
 ACCENTS = [NEON["pink"], NEON["violet"], NEON["cyan"], NEON["lime"], NEON["yellow"]]
@@ -160,16 +160,16 @@ def banner(css):
     o = ['<defs>',
          f'<clipPath id="frame"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="22"/></clipPath>',
          f'<clipPath id="floor"><rect x="0" y="{HZ}" width="{W}" height="{H - HZ}"/></clipPath>',
-         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24106B"/>'
-         f'<stop offset=".55" stop-color="#4A1690"/><stop offset="1" stop-color="#9B1F8C"/></linearGradient>',
-         f'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A0F72"/>'
-         f'<stop offset="1" stop-color="#1A1A6E"/></linearGradient>',
+         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCEBFF"/>'
+         f'<stop offset=".55" stop-color="#FFE1F0"/><stop offset="1" stop-color="#FFC9E3"/></linearGradient>',
+         f'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3F4"/>'
+         f'<stop offset="1" stop-color="#EEE8FF"/></linearGradient>',
          '<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE14D"/>'
          '<stop offset=".5" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF2E97"/></linearGradient>',
          '<radialGradient id="sunglow"><stop offset="0" stop-color="#FF2E97" stop-opacity=".55"/>'
          '<stop offset="1" stop-color="#FF2E97" stop-opacity="0"/></radialGradient>',
-         '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#1E0F5E" stop-opacity=".92"/>'
-         '<stop offset=".38" stop-color="#26106A" stop-opacity=".75"/><stop offset=".6" stop-color="#26106A" stop-opacity="0"/></linearGradient>',
+         '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#FFF7FC" stop-opacity=".94"/>'
+         '<stop offset=".38" stop-color="#FFF7FC" stop-opacity=".8"/><stop offset=".6" stop-color="#FFF7FC" stop-opacity="0"/></linearGradient>',
          '<linearGradient id="fadeup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
          '<stop offset=".35" stop-color="#fff"/></linearGradient>',
          f'<mask id="floorfade"><rect x="0" y="{HZ}" width="{W}" height="{H - HZ}" fill="url(#fadeup)"/></mask>',
@@ -197,7 +197,7 @@ def banner(css):
     stars = [(560, 40), (610, 96), (660, 28), (720, 70), (780, 34), (990, 44), (1050, 90), (1100, 30), (1160, 70),
              (1180, 140), (620, 160), (1130, 180), (700, 130), (1040, 150), (840, 24), (930, 72)]
     for i, (x, y) in enumerate(stars):
-        o.append(f'<circle class="tw" style="animation-delay:{i * .31:.2f}s" cx="{x}" cy="{y}" r="{1 + (i % 3) * .4:.1f}" fill="#fff"/>')
+        o.append(f'<circle class="tw" style="animation-delay:{i * .31:.2f}s" cx="{x}" cy="{y}" r="{1.2 + (i % 3) * .5:.1f}" fill="#C084FC"/>')
 
     # sun
     o.append(f'<circle cx="{VX}" cy="{HZ - 40}" r="190" fill="url(#sunglow)"/>'
@@ -207,7 +207,7 @@ def banner(css):
     ridge_l = f"M560 {HZ} L640 {HZ - 46} L690 {HZ - 22} L760 {HZ - 78} L820 {HZ - 30} L860 {HZ}"
     ridge_r = f"M900 {HZ} L960 {HZ - 40} L1010 {HZ - 18} L1080 {HZ - 70} L1140 {HZ - 34} L1200 {HZ - 56} L1200 {HZ}"
     for d in (ridge_l, ridge_r):
-        o.append(f'<path d="{d} Z" fill="#2A0E5E"/>'
+        o.append(f'<path d="{d} Z" fill="#EBDDFF"/>'
                  f'<path d="{d}" fill="none" stroke="{t["violet"]}" stroke-width="2" filter="url(#glow)"/>')
 
     # floor and perspective grid
@@ -223,7 +223,7 @@ def banner(css):
 
     # road with glowing edges, moving centre line and light trails
     L, R = VX - 360, VX + 360
-    o.append(f'<path d="M{VX - 6} {HZ} L{L} {H} L{R} {H} L{VX + 6} {HZ} Z" fill="#1A0E4A"/>'
+    o.append(f'<path d="M{VX - 6} {HZ} L{L} {H} L{R} {H} L{VX + 6} {HZ} Z" fill="#CDBDF7"/>'
              f'<g fill="none" stroke-width="2.5" filter="url(#glow)">'
              f'<path d="M{VX - 6} {HZ} L{L} {H}" stroke="{t["cyan"]}"/>'
              f'<path d="M{VX + 6} {HZ} L{R} {H}" stroke="{t["cyan"]}"/></g>'
@@ -246,12 +246,12 @@ def banner(css):
         f0, f1 = (i + .2) / 9, (i + .75) / 9
         xa0, xb0 = VX - hw0 + 2 * hw0 * f0, VX - hw0 + 2 * hw0 * f1
         xa1, xb1 = VX - hw1 + 2 * hw1 * f0, VX - hw1 + 2 * hw1 * f1
-        o.append(f'<path d="M{xa0:.1f} {zy0} L{xb0:.1f} {zy0} L{xb1:.1f} {zy1} L{xa1:.1f} {zy1} Z" fill="#F5F3FF" opacity=".85"/>')
+        o.append(f'<path d="M{xa0:.1f} {zy0} L{xb0:.1f} {zy0} L{xb1:.1f} {zy1} L{xa1:.1f} {zy1} Z" fill="#FFFFFF" opacity=".95"/>')
 
     # pedestrian signal glowing by the road
     sx, sy = 1150, 210
-    o.append(f'<rect x="{sx - 2}" y="{sy + 40}" width="4" height="{H - sy - 40}" fill="#3A3360"/>'
-             f'<rect x="{sx - 20}" y="{sy - 34}" width="40" height="78" rx="8" fill="#1A0E4A" stroke="{t["violet"]}" stroke-width="1.5"/>'
+    o.append(f'<rect x="{sx - 2}" y="{sy + 40}" width="4" height="{H - sy - 40}" fill="#A78BFA"/>'
+             f'<rect x="{sx - 20}" y="{sy - 34}" width="40" height="78" rx="8" fill="#FFFFFF" stroke="{t["violet"]}" stroke-width="1.5"/>'
              f'<circle cx="{sx}" cy="{sy - 14}" r="9" fill="#FF2E4D" opacity=".18"/>'
              f'<g class="blink" filter="url(#glow)" transform="translate({sx - 1} {sy + 20}) scale(1.6)" fill="{t["lime"]}">'
              f'<path d="{WALKER}"/></g>')
@@ -263,7 +263,7 @@ def banner(css):
     X = 64
     pill_w = 36 + width(sans(700), PILL, 11.5) + 1.4 * len(PILL) + 14
     o.append(f'<g transform="translate({X} 62)">'
-             f'<rect x="0.5" y="0.5" width="{pill_w:.1f}" height="28" rx="14" fill="#1E3A1A" stroke="{t["lime"]}" stroke-opacity=".6"/>'
+             f'<rect x="0.5" y="0.5" width="{pill_w:.1f}" height="28" rx="14" fill="#ECFDF3" stroke="{t["lime"]}" stroke-opacity=".6"/>'
              f'<circle class="pulse" cx="17" cy="14.5" r="5" fill="{t["lime"]}"/>'
              f'<circle cx="17" cy="14.5" r="4.5" fill="{t["lime"]}" filter="url(#glow)"/>'
              f'<text x="31" y="19" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t["lime"]}">{escape(PILL)}</text></g>')
