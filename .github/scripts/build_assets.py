@@ -12,7 +12,7 @@ from common import NEON, brand, doc, faces, glyph, sans, wrap, width, write
 # ================================================================ CONTENT
 
 NAME = "Rahul Raoniar"
-ROLES = ["Road Safety & Active Mobility Researcher", "iOS Developer · Swift & SwiftUI",
+ROLES = ["Road Safety & Active Mobility Researcher", "iOS Developer · Swift x AI",
          "Data Science Blogger & YouTuber"]
 EYEBROW = "PH.D. · ACTIVE MOBILITY RESEARCHER"
 PLACE = "Mumbai, India"

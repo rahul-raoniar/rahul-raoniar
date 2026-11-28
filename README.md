@@ -1,4 +1,4 @@
-<a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.b3ceff6d.svg"><img src="assets/light/banner.2330b568.svg" alt="Rahul Raoniar: Road Safety and Active Mobility Researcher, iOS Developer and Data Science Blogger, Mumbai, India" width="100%"/></picture></a>
+<a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.6675bba9.svg"><img src="assets/light/banner.07a529cd.svg" alt="Rahul Raoniar: Road Safety and Active Mobility Researcher, iOS Developer and Data Science Blogger, Mumbai, India" width="100%"/></picture></a>
 
 <p align="center">
   <a href="https://www.rahulraoniar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/website.7948aafe.svg"><img src="assets/light/social/website.84a96f19.svg" alt="Website" height="52"/></picture></a>
