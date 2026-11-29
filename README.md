@@ -31,15 +31,15 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.e6650fd5.svg"><img src="assets/light/activity.9bf986eb.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.9fbf9a30.svg"><img src="assets/light/activity.8038c4d3.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
-- [Plotting Traffic Crash Trend using Python, Matplotlib and Seaborn](https://medium.com/the-researchers-guide/crash-trend-plotting-using-python-matplotlib-and-seaborn-bca082d1fecf) <sub>Medium · Apr 2023</sub>
-- [Ordered Logistic Regression in R (research-oriented modeling and interpretation)](https://medium.com/the-researchers-guide/ordered-logistic-regression-in-r-research-oriented-modeling-and-interpretation-79490733f70c) <sub>Medium · Apr 2023</sub>
-- [Introduction to Box and Boxen Plots — Matplotlib, Pandas and Seaborn Visualization Guide (Part 3)](https://medium.com/the-researchers-guide/introduction-to-box-and-boxen-plots-matplotlib-pandas-and-seaborn-visualization-guide-part-3-48ed6f8da0a0) <sub>Medium · Sep 2022</sub>
-- [Introduction to Dodged Bar Plot (with Numerical Stats)- Python Visualization Guide (Part 2.3)](https://medium.com/the-researchers-guide/introduction-to-dodged-bar-plot-with-numerical-stats-python-visualization-guide-part-2-3-fc513e376ad2) <sub>Medium · Aug 2022</sub>
+- [Extreme Value Theory, Explained with a Story: Counting Crashes That Haven't Happened Yet](https://www.rahulraoniar.com/blog/extreme-value-theory-road-safety-explained/) <sub>Blog · Nov 2026</sub>
+- [Why Is the Road Painted Like a Zebra? A Short History of the Crosswalk](https://www.rahulraoniar.com/blog/history-of-the-crosswalk/) <sub>Blog · Nov 2026</sub>
+- [The Empirical Bayes Method, Explained with a Story: Why Crash Counts Alone Can Fool You](https://www.rahulraoniar.com/blog/empirical-bayes-method-road-safety-explained/) <sub>Blog · Nov 2026</sub>
+- [Ordered Logistic Regression in R (research-oriented modeling and interpretation)](https://www.rahulraoniar.com/blog/ordered-logistic-regression-in-r-research-oriented-modeling-and-interpretation/) <sub>Blog · Apr 2023</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
