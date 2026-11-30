@@ -36,10 +36,10 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
+- [Is Traffic Engineering a Science? A Story About Wes Marshall's Book "Killed by a Traffic Engineer"](https://www.rahulraoniar.com/blog/killed-by-a-traffic-engineer/) <sub>Blog · Nov 2026</sub>
 - [Round and Round the Block: A Short History of Parking](https://www.rahulraoniar.com/blog/history-of-parking/) <sub>Blog · Nov 2026</sub>
 - [The Journey Home: Women, Cities and Travelling After Dark](https://www.rahulraoniar.com/blog/women-and-the-journey-home-at-night/) <sub>Blog · Nov 2026</sub>
 - [How Long Should a Yellow Light Last? The Physics Behind the Amber](https://www.rahulraoniar.com/blog/the-amber-light-formula/) <sub>Blog · Nov 2026</sub>
-- [The Empirical Bayes Method, Explained with a Story: Why Crash Counts Alone Can Fool You](https://www.rahulraoniar.com/blog/empirical-bayes-method-road-safety-explained/) <sub>Blog · Nov 2026</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
