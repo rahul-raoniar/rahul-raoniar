@@ -6,9 +6,8 @@
   <a href="https://www.researchgate.net/profile/Rahul-Raoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/researchgate.fe88ab23.svg"><img src="assets/light/social/researchgate.0cabe035.svg" alt="ResearchGate" height="52"/></picture></a>
   <a href="https://orcid.org/0000-0003-0315-9490"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/orcid.2f6fa591.svg"><img src="assets/light/social/orcid.8bf89c80.svg" alt="ORCID" height="52"/></picture></a>
   <a href="https://www.linkedin.com/in/rahul-raoniar/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/linkedin.c1fca3ba.svg"><img src="assets/light/social/linkedin.702dac17.svg" alt="LinkedIn" height="52"/></picture></a>
-  <a href="https://rahulraoniar.medium.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/medium.9311d522.svg"><img src="assets/light/social/medium.f20fa271.svg" alt="Medium" height="52"/></picture></a>
-  <a href="https://www.youtube.com/c/TheResearchersGuide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/youtube.b3fa8176.svg"><img src="assets/light/social/youtube.49cf2851.svg" alt="YouTube" height="52"/></picture></a>
-  <a href="https://twitter.com/RRaoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/x.7d259374.svg"><img src="assets/light/social/x.8f05d570.svg" alt="X" height="52"/></picture></a>
+  <a href="https://www.youtube.com/c/TheResearchersGuide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/youtube.e7b565a3.svg"><img src="assets/light/social/youtube.20504cbc.svg" alt="YouTube" height="52"/></picture></a>
+  <a href="https://twitter.com/RRaoniar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social/x.fd7b6081.svg"><img src="assets/light/social/x.118b333a.svg" alt="X" height="52"/></picture></a>
 </p>
 
 <p align="center">

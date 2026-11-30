@@ -45,7 +45,6 @@ SOCIAL = [  # file, label, glyph, neon colour
     ("researchgate", "ResearchGate", "researchgate", "#00E5CC"),
     ("orcid", "ORCID", "orcid", "#7CB518"),
     ("linkedin", "LinkedIn", "linkedin", "#3BA7FF"),
-    ("medium", "Medium", "medium", "#1E1033"),
     ("youtube", "YouTube", "youtube", "#FF3B5C"),
     ("x", "X", "x", "#1E1033"),
 ]
