@@ -274,23 +274,41 @@ def banner(css):
              f'<text x="31" y="19" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{t["lime"]}">{escape(PILL)}</text></g>')
     o.append(f'<text x="{X - 4}" y="168" font-size="78" font-weight="900" letter-spacing="-2.4" fill="url(#g)" filter="url(#glow)">{NAME}</text>')
 
-    # roles typed out one after another
-    rs, ry, dur = 26, 214, 4.0 * len(ROLES)
+    # roles typed out one after another, all on one shared timeline (no staggered `begin`), and every
+    # role but the first is hidden by its own opacity, so viewers that skip SMIL or clip paths never
+    # stack the roles on top of each other
+    rs, ry, n = 26, 214, len(ROLES)
+    dur = 4.0 * n
+
+    def track(pairs):  # [(time, value)] -> keyTimes, values; drops repeated times
+        kt, vs = [], []
+        for k, v in pairs:
+            if kt and abs(k - kt[-1]) < 1e-9:
+                vs[-1] = v
+                continue
+            kt.append(k)
+            vs.append(v)
+        return ";".join(f"{k:.4f}" for k in kt), ";".join(str(v) for v in vs)
+
     for i, role in enumerate(ROLES):
         rw = width(sans(700), role, rs) + 4
-        frac = 1 / len(ROLES)
-        kt = f"0;{frac * .32:.3f};{frac * .82:.3f};{frac * .96:.3f};{frac:.3f};1"
-        vals = f"0;{rw:.0f};{rw:.0f};0;0;0"
-        o.append(f'<clipPath id="r{i}"><rect x="{X}" y="{ry - 30}" width="0" height="40">'
-                 f'<animate attributeName="width" values="{vals}" keyTimes="{kt}" dur="{dur}s" begin="{i * 4}s" '
-                 f'repeatCount="indefinite"/></rect></clipPath>'
+        a, f = i / n, 1 / n
+        b = a + f
+        kt, vals = track([(0, 0), (a, 0), (a + f * .32, f"{rw:.0f}"), (a + f * .82, f"{rw:.0f}"),
+                          (a + f * .96, 0), (1, 0)])
+        _, cx = track([(0, X + 2), (a, X + 2), (a + f * .32, f"{X + rw + 2:.0f}"),
+                       (a + f * .82, f"{X + rw + 2:.0f}"), (a + f * .96, X + 2), (1, X + 2)])
+        okt, ovs = track([(0, 1 if i == 0 else 0), (a, 1), (b, 0)] if b < 1 else
+                         [(0, 1 if i == 0 else 0), (a, 1)])
+        anim = f'dur="{dur:g}s" repeatCount="indefinite"'
+        o.append(f'<g opacity="{1 if i == 0 else 0}">'
+                 f'<animate attributeName="opacity" values="{ovs}" keyTimes="{okt}" calcMode="discrete" {anim}/>'
+                 f'<clipPath id="r{i}"><rect x="{X}" y="{ry - 30}" width="{rw:.0f}" height="40">'
+                 f'<animate attributeName="width" values="{vals}" keyTimes="{kt}" {anim}/></rect></clipPath>'
                  f'<text x="{X}" y="{ry}" clip-path="url(#r{i})" font-size="{rs}" font-weight="700" fill="{t["text"]}">'
                  f'{escape(role)}</text>'
-                 f'<rect x="{X}" y="{ry - 24}" width="3" height="30" fill="{t["cyan"]}" opacity="0" filter="url(#glow)">'
-                 f'<animate attributeName="x" values="{X + 2};{X + rw + 2:.0f};{X + rw + 2:.0f};{X + 2};{X + 2};{X + 2}" '
-                 f'keyTimes="{kt}" dur="{dur}s" begin="{i * 4}s" repeatCount="indefinite"/>'
-                 f'<animate attributeName="opacity" values="1;1;1;1;0;0" keyTimes="{kt}" dur="{dur}s" begin="{i * 4}s" '
-                 f'calcMode="discrete" repeatCount="indefinite"/></rect>')
+                 f'<rect x="{X + 2}" y="{ry - 24}" width="3" height="30" fill="{t["cyan"]}" filter="url(#glow)">'
+                 f'<animate attributeName="x" values="{cx}" keyTimes="{kt}" {anim}/></rect></g>')
 
     o.append(f'<text x="{X}" y="262" font-size="12.5" font-weight="700" letter-spacing="2.2" fill="{t["muted"]}">{escape(EYEBROW)}</text>')
     o.append(f'<g transform="translate({X - 1} 284)">'
