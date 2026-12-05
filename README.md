@@ -30,15 +30,15 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.e8ffe662.svg"><img src="assets/light/activity.a64dd9f7.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.17e65ebf.svg"><img src="assets/light/activity.6515f51a.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
+- [Not an Accident: A History of Crash and Injury Research, From the First Road Death to Today](https://www.rahulraoniar.com/blog/history-of-crash-and-injury-research/) <sub>Blog · Dec 2026</sub>
 - [Why Foot-Over-Bridges Stay Empty: The Physics and Psychology of Pedestrian Detours](https://www.rahulraoniar.com/blog/why-foot-over-bridges-stay-empty/) <sub>Blog · Dec 2026</sub>
+- [The Induced Demand Paradox: Why Widening That Highway Didn't Fix Your Commute](https://www.rahulraoniar.com/blog/the-induced-demand-paradox/) <sub>Blog · Dec 2026</sub>
 - [Is Traffic Engineering a Science? A Story About Wes Marshall's Book "Killed by a Traffic Engineer"](https://www.rahulraoniar.com/blog/killed-by-a-traffic-engineer/) <sub>Blog · Dec 2026</sub>
-- [Round and Round the Block: A Short History of Parking](https://www.rahulraoniar.com/blog/history-of-parking/) <sub>Blog · Nov 2026</sub>
-- [The Journey Home: Women, Cities and Travelling After Dark](https://www.rahulraoniar.com/blog/women-and-the-journey-home-at-night/) <sub>Blog · Nov 2026</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
