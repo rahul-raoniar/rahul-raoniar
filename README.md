@@ -30,15 +30,15 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.4cb27f12.svg"><img src="assets/light/activity.0ee2ed0d.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.ae816b95.svg"><img src="assets/light/activity.a278401c.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
+- [The Last Mile: Quick Commerce, E-Bikes, Delivery Riders and the Micro-Mobility Revolution](https://www.rahulraoniar.com/blog/last-mile-micro-mobility-revolution/) <sub>Blog · Dec 2026</sub>
 - [The 15-Minute City: A Century-Old Idea, Its Evidence, Its Backlash and What It Means for India](https://www.rahulraoniar.com/blog/the-15-minute-city/) <sub>Blog · Dec 2026</sub>
 - [Does Traffic Education Work? What Fifty Years of Evidence Says, From the First Lesson to the Last Licence](https://www.rahulraoniar.com/blog/does-traffic-education-work/) <sub>Blog · Nov 2026</sub>
 - [Not an Accident: A History of Crash and Injury Research, From the First Road Death to Today](https://www.rahulraoniar.com/blog/history-of-crash-and-injury-research/) <sub>Blog · Nov 2026</sub>
-- [Why Foot-Over-Bridges Stay Empty: The Physics and Psychology of Pedestrian Detours](https://www.rahulraoniar.com/blog/why-foot-over-bridges-stay-empty/) <sub>Blog · Nov 2026</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
