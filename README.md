@@ -30,15 +30,15 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.f09ea089.svg"><img src="assets/light/activity.2f045eaf.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.a0961351.svg"><img src="assets/light/activity.02f1efd4.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
+- [Lights in the Dark: A History of Street Lighting and What It Does for Safety](https://www.rahulraoniar.com/blog/lights-in-the-dark-history-of-street-lighting/) <sub>Blog · Dec 2026</sub>
 - [Can AI Keep Pedestrians Safe on Broken Streets? Intent Prediction, Cameras and Signals in India](https://www.rahulraoniar.com/blog/ai-pedestrian-safety-india/) <sub>Blog · Dec 2026</sub>
 - [Up, Under or Stuck? Do Flyovers and Road Tunnels Really Cure Traffic Jams?](https://www.rahulraoniar.com/blog/flyovers-and-tunnels-congestion/) <sub>Blog · Dec 2026</sub>
 - [Lines on the Road: A History of Road Markings and What They Really Do for Safety](https://www.rahulraoniar.com/blog/history-of-road-markings/) <sub>Blog · Dec 2026</sub>
-- [The Last Mile: Quick Commerce, E-Bikes, Delivery Riders and the Micro-Mobility Revolution](https://www.rahulraoniar.com/blog/last-mile-micro-mobility-revolution/) <sub>Blog · Dec 2026</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
