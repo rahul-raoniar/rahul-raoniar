@@ -30,7 +30,7 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.a6745924.svg"><img src="assets/light/activity.9d29c517.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.3fe73007.svg"><img src="assets/light/activity.46dc6877.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
