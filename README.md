@@ -30,15 +30,15 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.3fe73007.svg"><img src="assets/light/activity.46dc6877.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.ea9ddbe7.svg"><img src="assets/light/activity.8a7bb478.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
+- [Death by Pokémon GO: What a Phone Game Accidentally Taught Us About Distracted Driving](https://www.rahulraoniar.com/blog/death-by-pokemon-go-distracted-driving/) <sub>Blog · Dec 2026</sub>
 - [Do Speed Cameras Save Lives, or Just Raise Revenue? What the Evidence Says](https://www.rahulraoniar.com/blog/speed-cameras-lives-or-revenue/) <sub>Blog · Dec 2026</sub>
 - [The Invisible Soundscape of Walkability: What 75 dBA Does to a Pedestrian](https://www.rahulraoniar.com/blog/invisible-soundscape-of-walkability/) <sub>Blog · Dec 2026</sub>
 - [Lights in the Dark: A History of Street Lighting and What It Does for Safety](https://www.rahulraoniar.com/blog/lights-in-the-dark-history-of-street-lighting/) <sub>Blog · Dec 2026</sub>
-- [Can AI Keep Pedestrians Safe on Broken Streets? Intent Prediction, Cameras and Signals in India](https://www.rahulraoniar.com/blog/ai-pedestrian-safety-india/) <sub>Blog · Dec 2026</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
