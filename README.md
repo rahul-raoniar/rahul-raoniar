@@ -30,15 +30,15 @@ I study the moments before a crash and turn that evidence into <b>safer streets 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/activity.9942c06a.svg"><img src="assets/light/headers/activity.d66c13bb.svg" alt="GitHub activity" width="100%"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.afbd715d.svg"><img src="assets/light/activity.75e3faaa.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/activity.312b8e9a.svg"><img src="assets/light/activity.19fdb26d.svg" alt="GitHub activity for Rahul Raoniar: stars, contributions, public repositories, streak, top languages and a contribution heatmap" width="100%"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/writing.5debbf91.svg"><img src="assets/light/headers/writing.d4a8ddb8.svg" alt="Latest writing" width="100%"/></picture>
 
 <!-- writing:start -->
+- [The E-Scooter Head-Injury Surge: What Emergency Rooms Are Seeing](https://www.rahulraoniar.com/blog/e-scooter-head-injuries/) <sub>Blog · Dec 2026</sub>
 - [Is Waymo Safer Than You? Reading Self-Driving Crash Data Honestly](https://www.rahulraoniar.com/blog/self-driving-crash-data/) <sub>Blog · Dec 2026</sub>
 - [Death by Pokémon GO: What a Phone Game Accidentally Taught Us About Distracted Driving](https://www.rahulraoniar.com/blog/death-by-pokemon-go-distracted-driving/) <sub>Blog · Dec 2026</sub>
 - [Do Speed Cameras Save Lives, or Just Raise Revenue? What the Evidence Says](https://www.rahulraoniar.com/blog/speed-cameras-lives-or-revenue/) <sub>Blog · Dec 2026</sub>
-- [The Invisible Soundscape of Walkability: What 75 dBA Does to a Pedestrian](https://www.rahulraoniar.com/blog/invisible-soundscape-of-walkability/) <sub>Blog · Dec 2026</sub>
 <!-- writing:end -->
 
 <p align="center"><sub>More on <a href="https://www.rahulraoniar.com/blog/">the blog</a>, <a href="https://rahulraoniar.medium.com/">Medium</a> and <a href="https://www.youtube.com/c/TheResearchersGuide">YouTube</a> · updates daily</sub></p>
